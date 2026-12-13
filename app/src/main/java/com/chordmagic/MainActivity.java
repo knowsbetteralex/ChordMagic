@@ -12,6 +12,7 @@ import android.widget.*;
 import android.app.AlertDialog;
 import androidx.activity.ComponentActivity;
 import androidx.camera.core.*;
+import androidx.camera.core.Camera;
 import androidx.camera.lifecycle.ProcessCameraProvider;
 import java.util.*;
 import java.util.concurrent.*;
