@@ -80,7 +80,7 @@ public class MainActivity extends ComponentActivity {
   future.addListener(()->{try{
    if(stopped)return;provider=future.get();ImageAnalysis analysis=new ImageAnalysis.Builder().setTargetResolution(new android.util.Size(640,480)).setOutputImageFormat(ImageAnalysis.OUTPUT_IMAGE_FORMAT_RGBA_8888).setBackpressureStrategy(ImageAnalysis.STRATEGY_KEEP_ONLY_LATEST).build();
    analysis.setAnalyzer(worker,this::analyze);provider.unbindAll();provider.bindToLifecycle(this,CameraSelector.DEFAULT_BACK_CAMERA,analysis);
-  }catch(Exception e){status.setText("Camera: "+e.getMessage());}},getMainExecutor());
+  }catch(Exception e){status.setText("Camera: "+e.getMessage());}},androidx.core.content.ContextCompat.getMainExecutor(this));
  }
  void analyze(ImageProxy image){
   try{
